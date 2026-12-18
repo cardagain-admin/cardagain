@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CardAgain Privacy Policy</title>
+  <style>
+    body { margin: 0; background: #f9f7f3; color: #3e2b22; font: 17px/1.65 Georgia, "Times New Roman", serif; }
+    main { max-width: 680px; margin: 0 auto; padding: 56px 24px 80px; }
+    h1 { font-size: 34px; margin: 0 0 4px; }
+    h2 { font-size: 21px; margin: 40px 0 8px; color: #c96a48; }
+    p, li { margin: 0 0 12px; }
+    ul { padding-left: 22px; }
+    .meta { color: #7a655a; font-size: 15px; margin-bottom: 32px; }
+    .summary { background: #fff; border-left: 4px solid #8fae8b; padding: 16px 20px; border-radius: 6px; }
+    a { color: #c96a48; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>CardAgain Privacy Policy</h1>
+  <p class="meta">Effective December 18, 2026 · Applies to the CardAgain Chrome extension, version 0.4.0 and later</p>
+
+  <div class="summary">
+    <p><strong>The short version:</strong> CardAgain keeps your gift card details on your own computer. I run no server and have no access to your cards, and there are no analytics or ads. If you choose "Sync with Google", an encrypted copy of your cards is saved in your own Google Drive, locked with a password only you know. Otherwise, the only thing that ever leaves your device is a store name you type, and only when the store isn't in CardAgain's built-in list.</p>
+  </div>
+
+  <h2>What CardAgain stores</h2>
+  <p>When you tuck away a card, CardAgain saves the following in Chrome's local extension storage (<code>chrome.storage.local</code>) on your device:</p>
+  <ul>
+    <li>the store name you entered</li>
+    <li>the gift card number</li>
+    <li>the PIN, if you entered one</li>
+    <li>the balance, if you entered one</li>
+    <li>the store's website address, which CardAgain works out from the store name</li>
+  </ul>
+  <p>This data is never sent to me. Unless you turn on "Sync with Google" (described below), it is not sent anywhere and stays on the device and browser profile where you saved it.</p>
+  <p><strong>On your device, card details are not encrypted by CardAgain.</strong> They are stored as plain text in your browser profile, so anyone with access to your computer and your Chrome profile, or malware running on it, could read them. Please don't store cards you can't afford to have exposed, and keep your device locked and up to date.</p>
+
+  <h2>Optional: Sync with Google</h2>
+  <p>Sync is off until you click "Sync with Google". If you turn it on:</p>
+  <ul>
+    <li><strong>Sign-in.</strong> You sign in through Google's own account chooser. CardAgain asks for two permissions: access to its own hidden app-data folder in your Google Drive (<code>drive.appdata</code>), which can't see any of your other files, and your email address (<code>userinfo.email</code>), which is shown in the popup so you can tell which account is connected and is kept on your device. I never see your Google password.</li>
+    <li><strong>Encryption.</strong> You create a vault password. Before anything is uploaded, your cards are encrypted on your device with that password (PBKDF2-SHA256 key derivation and AES-256-GCM encryption). Google and I only ever see scrambled data. The password is never sent anywhere, and I can't reset or recover it. If you forget it, your cloud copy can't be opened, and you would need to delete it and start a new one.</li>
+    <li><strong>Where it lives.</strong> The encrypted file is stored in your Google Drive and is handled under Google's terms and privacy policy. It never passes through any server of mine.</li>
+    <li><strong>This browser session.</strong> After you enter your vault password, a key derived from it is kept in the extension's session memory so you don't have to retype it on every change. Chrome clears this when you close the browser.</li>
+  </ul>
+  <p><strong>Stopping sync and deleting the cloud copy.</strong> "Sign out" in the extension disconnects this browser but does <em>not</em> delete the file in your Drive and does not delete the cards on your device. To remove the cloud copy, open Google Drive, go to Settings, then Manage apps, find CardAgain, and choose to delete its hidden app data. You can also revoke CardAgain's access at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.</p>
+  <p>CardAgain's use of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements. The data is used only to provide the sync feature you asked for, and is never used for advertising or sold.</p>
+
+  <h2>What leaves your device</h2>
+  <p>When you save a card for a store that is not in CardAgain's built-in list of retailers, the extension sends <strong>only the store name you typed</strong> to Clearbit's public autocomplete service (<code>autocomplete.clearbit.com</code>) to find the store's website address. Your card number, PIN, balance and the pages you visit are never included. Clearbit receives the request like any web request, including your IP address, and is governed by its own privacy policy. If the lookup fails, CardAgain guesses the address from the store name instead.</p>
+  <p>If you turn on Sync with Google, the extension also communicates with Google's sign-in and Drive services (see above). Apart from these two cases, nothing is transmitted. CardAgain does not use analytics, tracking, advertising, crash reporting or remote code.</p>
+
+  <h2>Why CardAgain asks for access to all websites</h2>
+  <p>To remind you at the right moment, a small script runs on web pages and checks the site's host name (for example, <code>target.com</code>) against the cards you've saved. This comparison happens entirely on your device. CardAgain does not read page contents, record your browsing, or send your browsing history anywhere. If a match is found, it shows a small reminder on the page. It does not fill in or submit any checkout forms.</p>
+
+  <h2>Clipboard</h2>
+  <p>When you click "Copy Card" or "Copy PIN", CardAgain writes that value to your clipboard so you can paste it. It never reads your clipboard. Other apps may be able to read what's on your clipboard, so paste promptly.</p>
+
+  <h2>Sharing and selling</h2>
+  <p>I do not sell, rent, share or use your data for any purpose other than the features described above. I never have access to your cards, whether on your device or in your Drive.</p>
+
+  <h2>Deleting your data</h2>
+  <p>You can delete any card inside the extension at any time. Removing the extension from Chrome deletes all saved cards from your device. Because I don't receive your data, there is nothing for me to delete on my end. If you used Sync with Google, see above for how to delete the copy in your Drive.</p>
+
+  <h2>Children</h2>
+  <p>CardAgain is a general-purpose tool and is not directed at children under 13.</p>
+
+  <h2>Changes</h2>
+  <p>If this policy changes, I'll update the date at the top and describe what changed in the extension's store listing or release notes. If a change affects how your data is handled, I'll make that clear before it takes effect.</p>
+
+  <h2>Contact</h2>
+  <p>Questions about this policy: <a href="mailto:cardagain.admin@gmail.com">cardagain.admin@gmail.com</a></p>
+</main>
+</body>
+</html>
