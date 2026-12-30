@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CardAgain: a gentle reminder to use your gift cards</title>
+  <meta name="description" content="CardAgain is a free Chrome extension that keeps your gift cards and store credit on your own computer and gently reminds you when you visit the store." />
+  <style>
+    body { margin: 0; background: #f9f7f3; color: #3e2b22; font: 17px/1.65 Georgia, "Times New Roman", serif; }
+    main { max-width: 720px; margin: 0 auto; padding: 56px 24px 80px; }
+    .hero { text-align: center; margin-bottom: 40px; }
+    .hero img { width: 96px; height: 96px; border-radius: 22px; }
+    h1 { font-size: 38px; margin: 12px 0 6px; }
+    .tag { font-size: 20px; color: #7a655a; margin: 0 0 24px; }
+    .btn { display: inline-block; background: #c96a48; color: #fff; text-decoration: none; padding: 12px 26px; border-radius: 999px; font-weight: bold; }
+    .btn:hover { background: #b45a3a; }
+    h2 { font-size: 22px; margin: 44px 0 8px; color: #c96a48; }
+    p, li { margin: 0 0 12px; }
+    ul { padding-left: 22px; }
+    .card { background: #fff; border-left: 4px solid #8fae8b; padding: 16px 20px; border-radius: 6px; }
+    .pill { background: #fff; border: 1px solid #e6dfd6; border-radius: 14px; padding: 14px 18px; box-shadow: 0 4px 14px rgba(62,43,34,.08); max-width: 460px; margin: 16px 0; }
+    a { color: #c96a48; }
+    footer { margin-top: 56px; color: #7a655a; font-size: 15px; text-align: center; }
+    footer a { margin: 0 8px; }
+  </style>
+</head>
+<body>
+<main>
+  <div class="hero">
+    <img src="data:image/png;base64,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" alt="CardAgain icon" />
+    <h1>CardAgain</h1>
+    <p class="tag">A gentle reminder to use the gift cards you already have.</p>
+    <a class="btn" href="https://chromewebstore.google.com/detail/ekfiobionbgjdhkkhcfdnkfmoofhcoef">Add to Chrome</a>
+  </div>
+
+  <p>Gift cards get forgotten in drawers, inboxes and old wallets. CardAgain keeps them in one place and, when you visit the store's website, a small, friendly note pops up so you remember you have one.</p>
+
+  <div class="pill"><strong>Oh hey!</strong> You have a gift card tucked away for Target ($50.00). Want to see the details?</div>
+
+  <h2>What it does</h2>
+  <ul>
+    <li>Saves gift cards and store credit: store, card number, PIN, balance and an optional expiry date.</li>
+    <li>Shows a quiet reminder when you visit that store, never a pop-up war. Dismiss it and it stays away while you shop in that tab.</li>
+    <li>One click to copy the card number or PIN when you check out.</li>
+    <li>Keeps used-up cards in an archive, so a refund can add the balance back.</li>
+    <li>Optional sync between your computers through your own Google Drive, encrypted with a password only you know.</li>
+  </ul>
+
+  <h2>What it does not do</h2>
+  <ul>
+    <li>No account with me, no server, no analytics, no ads.</li>
+    <li>It does not read the pages you visit or record your browsing. It only compares the site's address to your saved cards, on your device.</li>
+    <li>It does not fill in or submit checkout forms.</li>
+  </ul>
+
+  <h2>About the permissions</h2>
+  <div class="card">
+    <p>Chrome will say CardAgain can "read and change your data on all websites". That's because it needs to run on any store's site to notice when you've arrived. It only checks the site's host name against your own list, entirely on your device. The full explanation is in the <a href="./">privacy policy</a>.</p>
+  </div>
+
+  <h2>Where your cards are kept</h2>
+  <p>Your cards live on your own computer, in your Chrome profile. They never go to me or anyone else. CardAgain doesn't add its own encryption on top there, so anyone who can open your computer and your Chrome could see them. Lock your screen, keep things up to date, and maybe skip saving a card you'd be heartbroken to lose. If you turn on sync, the copy in your Google Drive is encrypted on your computer before it's uploaded.</p>
+
+  <h2>Questions or ideas</h2>
+  <p>Hi, I'm Ally, and I built CardAgain because I kept forgetting my own gift cards. If something's broken or you have an idea, I'd love to hear it: <a href="mailto:cardagain.admin@gmail.com">cardagain.admin@gmail.com</a>.</p>
+  <p>CardAgain is free, and it'll stay that way. If it rescued a gift card from the back of a drawer, you're welcome to <a href="https://ko-fi.com/cardagain">buy me a coffee</a> :)</p>
+
+  <footer>
+    <a href="./">Privacy policy</a> · <a href="mailto:cardagain.admin@gmail.com">Support</a> · <a href="https://ko-fi.com/cardagain">Tip jar</a>
+    <p>© 2026 CardAgain. All rights reserved.</p>
+  </footer>
+</main>
+</body>
+</html>
